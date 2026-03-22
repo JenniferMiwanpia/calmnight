@@ -1,0 +1,317 @@
+/* ------------------------------
+   Calm Night – Base Setup
+--------------------------------*/
+
+:root {
+  --navy: #001b2a;
+  --light-lilac: #dae1f5;
+  --pastel-blue: #a7d0de;
+  --white: #ffffff;
+  --text-soft: #d8e0f0;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background: radial-gradient(circle at top, #0b2b3f 0%, var(--navy) 60%, #000814 100%);
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* ------------------------------
+   Navigation
+--------------------------------*/
+
+.main-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 2rem;
+  background: rgba(0, 15, 30, 0.7);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.3rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--pastel-blue);
+}
+
+/* ------------------------------
+   Layout
+--------------------------------*/
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  font-size: 1.1rem;
+  max-width: 700px;
+}
+
+/* ------------------------------
+   Footer
+--------------------------------*/
+
+footer {
+  text-align: left;
+  padding-left: 20px; /* valgfrit, bare så den ikke sidder helt ude i kanten */
+}
+.hero {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 3rem;
+  border-radius: 1.2rem;
+  backdrop-filter: blur(6px);
+  margin-top: 2rem;
+  box-shadow: 0 0 25px rgba(167, 208, 222, 0.12);
+}
+/* ------------------------------
+   Faktorer – kort layout
+--------------------------------*/
+
+.intro {
+  margin-top: 1rem;
+  margin-bottom: 2.5rem;
+  max-width: 600px;
+  color: var(--light-lilac);
+}
+
+.faktor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.faktor-card {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2rem;
+  border-radius: 1.2rem;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 25px rgba(167, 208, 222, 0.12);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.faktor-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.faktor-card h2 {
+  margin-bottom: 0.8rem;
+  color: var(--pastel-blue);
+}
+
+.faktor-card p {
+  color: var(--light-lilac);
+}
+/* ------------------------------
+   Søvnens faser – sektioner
+--------------------------------*/
+
+.fase {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2rem;
+  border-radius: 1.2rem;
+  backdrop-filter: blur(6px);
+  margin-bottom: 2rem;
+  box-shadow: 0 0 25px rgba(167, 208, 222, 0.12);
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.fase:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-4px);
+}
+
+.fase h2 {
+  margin-bottom: 0.6rem;
+  color: var(--pastel-blue);
+}
+
+.fase p {
+  color: var(--light-lilac);
+}
+/* ------------------------------
+   Mobilversion (max-width: 768px)
+--------------------------------*/
+@media (max-width: 768px) {
+  /* Generelt layout */
+  main {
+    padding: 2rem 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  /* Navigation */
+  .main-nav {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.2rem 1rem;
+    text-align: center;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Faktor-grid */
+  .faktor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Søvnfaser */
+  .fase {
+    padding: 1.6rem;
+  }
+}
+section {
+  margin-bottom: 3rem;
+}
+.small-img {
+  width: 300px;
+  border-radius: 10px; /* valgfrit */
+}
+.small-img {
+  width: 100%; /* fylder hele bredden på mobil */
+  max-width: 840px; /* bliver ikke for stort på computer */
+  height: auto; /* holder proportionerne */
+  border-radius: 15px; /* bløde kanter */
+  display: block;
+  margin: 20px auto; /* centrerer billedet */
+}
+.story-img {
+  width: 100%;
+  max-width: 400px; /* gør billedet mindre */
+  border-radius: 15px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto; /* centrerer billedet hvis det står alene */
+}
+.sleep-banner {
+  width: 100%;
+  max-width: 450px; /* gør billedet mindre */
+  display: block;
+  margin: 40px auto 0; /* centrerer og giver luft */
+  border-radius: 15px;
+}
+.zzz-img {
+  max-width: 300px !important;
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin-top: 20px;
+}
+.hero p,
+.hero-extra {
+  margin-bottom: 20px; /* giver mere luft mellem linjerne */
+}
+.faktor-sticker {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.faktor-grid {
+  position: relative;
+}
+
+.faktor-grid {
+  position: relative;
+}
+
+.faktor-sticker {
+  position: absolute;
+  top: -95px; /* rykker det længere op */
+  right: -10px; /* tæt på højre kant */
+  padding: 10px;
+}
+
+.faktor-sticker img {
+  max-width: 85px; /* gør det mindre */
+  height: auto;
+}
+.story-text p {
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+.zzz-img {
+  display: block;
+  margin-top: -40px;
+  margin-left: -40px; /* rykker den tydeligt mod venstre */
+  max-width: 150px;
+  height: auto;
+}
+.hvorfor-section {
+  position: relative;
+}
+
+.tankemylder-sticker {
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  max-width: 80px;
+  height: auto;
+  z-index: 10;
+}
