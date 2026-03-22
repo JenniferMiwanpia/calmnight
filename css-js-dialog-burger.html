@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Menu - Css, JS og Css &lt;dialog&gt;</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+        }
+
+        /* screen reader text */
+        .sr-only {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .menu-button {
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        /* dialog */
+        .menu {
+            border: none;
+            padding: 2rem;
+            width: 250px;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* backdrop */
+        .menu::backdrop {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu a {
+            display: block;
+            padding: 10px 0;
+            text-decoration: none;
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <button class="menu-button" aria-controls="menu-dialog">
+            ☰
+            <span class="sr-only">Åbn menu</span><!-- kun til skærmlæsere -->
+        </button>
+        <dialog id="menu-dialog" class="menu">
+            <button class="close-button">✕</button>
+            <nav>
+                <ul>
+                    <li><a href="#">Forside</a></li>
+                    <li><a href="#">Produkter</a></li>
+                    <li><a href="#">Om os</a></li>
+                    <li><a href="#">Kontakt</a></li>
+                </ul>
+            </nav>
+        </dialog>
+    </header>
+    <script>
+        const dialog = document.querySelector("#menu-dialog");
+        const openBtn = document.querySelector(".menu-button");
+        const closeBtn = document.querySelector(".close-button");
+
+        openBtn.addEventListener("click", () => dialog.showModal());
+        closeBtn.addEventListener("click", () => dialog.close());
+
+        dialog.querySelectorAll("a").forEach(link =>
+            link.addEventListener("click", () => dialog.close())
+        );
+    </script>
+</body>

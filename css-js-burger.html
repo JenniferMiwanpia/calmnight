@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Menu - Css og JS</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        .menu {
+            display: none;
+        }
+
+        .menu.open {
+            display: block;
+        }
+
+        .menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .menu a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+        }
+
+        /* Desktop */
+        @media (min-width: 800px) {
+            .menu {
+                display: block;
+            }
+
+            .menu ul {
+                display: flex;
+                gap: 20px;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu">
+            ☰ Menu
+        </button>
+
+        <nav id="main-menu" class="menu">
+            <ul>
+                <li><a href="#">Forside</a></li>
+                <li><a href="#">Produkter</a></li>
+                <li><a href="#">Om os</a></li>
+                <li><a href="#">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+    <script>
+        //Simpel tænd/sluk funktion til menuen (toggle)
+        const button = document.querySelector(".menu-toggle");
+        const menu = document.querySelector(".menu");
+
+        button.addEventListener("click", () => {
+            const isOpen = menu.classList.toggle("open");
+            button.setAttribute("aria-expanded", isOpen);
+        });
+        //Luk menuen, når der klikkes på et menupunkt
+        document.querySelectorAll(".menu a").forEach(link => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("open");
+                button.setAttribute("aria-expanded", false);
+            });
+        });
+    </script>
+</body>
+
+</html>
